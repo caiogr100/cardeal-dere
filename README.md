@@ -14,7 +14,7 @@ capturas.
 | srv     | 192.168.10.20                   | Web (Apache) e e-mail (Postfix e Dovecot) |
 | cliente | 192.168.10.100 a .200, via DHCP | Wireshark, Thunderbird e Firefox          |
 
-A rede é a 192.168.10.0/24. Os nomes `www` e `mail` apontam para a srv, e
+Rede: 192.168.10.0/24. Os nomes `www` e `mail` apontam para a srv, e
 `files` aponta para a ns. Só o gw tem uma placa em NAT (a WAN); as outras VMs
 saem para a internet passando por ele.
 
@@ -35,8 +35,19 @@ saem para a internet passando por ele.
 5. Desligar ns, srv e cliente e rodar `vms\ligar-na-lan.ps1`, que passa a
    placa delas para a rede interna `cardeal-lan`.
 
+Para entrar nas VMs a partir do Windows, cada uma tem um redirecionamento
+de porta do SSH: `ssh -p 2201 caio@127.0.0.1` (gw), 2202 (ns), 2203 (srv) e
+2204 (cliente). Depois do passo 5 só o do gw continua valendo, e as outras
+são alcançadas através dele: `ssh -J caio@127.0.0.1:2201 caio@192.168.10.10`.
+
+## Testes
+
+No cliente, já na rede interna, `sh cliente/testar-tudo.sh` repete os testes
+da seção 4 do relatório (DHCP, DNS, NAT, Web, Samba e e-mail) e mostra OK ou
+FALHOU em cada um.
+
 Os usuários de teste são ana e bruno, com a senha definida pela variável
-`SENHA` (o padrão é `cardeal`).
+`SENHA` (`cardeal` por padrão).
 
 ## Pastas
 
@@ -49,4 +60,4 @@ desenho da rede está em `topologia/topologia.png`.
 
 ## Autoria
 
-Caio Garcez Ribeiro
+Caio Garcez Ribeiro e Otávio Santos Silva Corrêa
