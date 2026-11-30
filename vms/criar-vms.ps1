@@ -1,4 +1,4 @@
-# Cria as quatro VMs no VirtualBox. Uso: .\criar-vms.ps1 -Iso C:\caminho\debian-12-netinst.iso
+# Cria as quatro VMs no VirtualBox. (.\criar-vms.ps1 -Iso C:\caminho\debian-12-netinst.iso)
 param([Parameter(Mandatory)][string]$Iso)
 
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -15,6 +15,7 @@ function New-cardealVM($nome, $ramMB, $discoGB, $portaSsh) {
     & $vbox storageattach $nome --storagectl SATA --port 1 --device 0 --type dvddrive --medium $Iso
 }
 
+# ram, disco, porta ssh
 New-cardealVM gw 1024 8 2201
 New-cardealVM ns 1024 10 2202
 New-cardealVM srv 1024 10 2203
