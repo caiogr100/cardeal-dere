@@ -1,6 +1,6 @@
 # Infraestrutura de Rede da Cardeal Ltda: Relatório Final
 
-Caio Garcez Ribeiro
+Caio Garcez Ribeiro e Otávio Santos Silva Corrêa
 Redes de Computadores, UFPel, 2026/2
 
 ## Resumo
